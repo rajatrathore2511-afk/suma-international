@@ -1,13 +1,24 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
-import { Lock, RefreshCw, ArrowLeft, CheckCircle2, Mail, Phone, Building2 } from 'lucide-react';
+import {
+  Lock,
+  RefreshCw,
+  ArrowLeft,
+  CheckCircle2,
+  Mail,
+  Phone,
+  Building2,
+  Eye,
+  EyeOff,
+} from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
 
 const API_BASE = import.meta.env.VITE_API_URL || '';
 
 const AdminDashboard = () => {
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [authenticated, setAuthenticated] = useState(false);
   const [inquiries, setInquiries] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -18,7 +29,7 @@ const AdminDashboard = () => {
     setError('');
     try {
       const res = await axios.get(`${API_BASE}/api/inquiries`, {
-        headers: { 'x-admin-password': adminPass },
+        headers: { 'x-admin-password': adminPass.trim() },
       });
       if (res.data.success) {
         setInquiries(res.data.data);
@@ -42,7 +53,7 @@ const AdminDashboard = () => {
       await axios.patch(
         `${API_BASE}/api/inquiries/${id}/status`,
         { status: newStatus },
-        { headers: { 'x-admin-password': password } }
+        { headers: { 'x-admin-password': password.trim() } }
       );
       setInquiries((prev) =>
         prev.map((item) => (item._id === id ? { ...item, status: newStatus } : item))
@@ -73,14 +84,28 @@ const AdminDashboard = () => {
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                 Admin Access Password
               </label>
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter Trade Desk Password"
-                className="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#0B2545]"
-              />
+              <div className="relative">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter Trade Desk Password"
+                  className="w-full pl-4 pr-11 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#0B2545]"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-[#0B2545] cursor-pointer"
+                >
+                  {showPassword ? (
+                    <EyeOff className="w-4 h-4" />
+                  ) : (
+                    <Eye className="w-4 h-4" />
+                  )}
+                </button>
+              </div>
             </div>
             <button
               type="submit"

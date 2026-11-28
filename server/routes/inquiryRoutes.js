@@ -112,8 +112,10 @@ router.post('/', async (req, res) => {
 // @desc    Get all inquiries for Admin Dashboard
 router.get('/', async (req, res) => {
   try {
-    const adminPass = req.headers['x-admin-password'];
-    if (!adminPass || adminPass !== process.env.ADMIN_PASSWORD) {
+    const adminPass = (req.headers['x-admin-password'] || '').trim();
+    const expectedPass = (process.env.ADMIN_PASSWORD || '').trim();
+
+    if (!adminPass || adminPass !== expectedPass) {
       return res.status(401).json({ success: false, message: 'Unauthorized access' });
     }
 
@@ -128,8 +130,10 @@ router.get('/', async (req, res) => {
 // @desc    Update lead status in Admin Dashboard
 router.patch('/:id/status', async (req, res) => {
   try {
-    const adminPass = req.headers['x-admin-password'];
-    if (!adminPass || adminPass !== process.env.ADMIN_PASSWORD) {
+    const adminPass = (req.headers['x-admin-password'] || '').trim();
+    const expectedPass = (process.env.ADMIN_PASSWORD || '').trim();
+
+    if (!adminPass || adminPass !== expectedPass) {
       return res.status(401).json({ success: false, message: 'Unauthorized access' });
     }
 
