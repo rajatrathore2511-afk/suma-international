@@ -1,8 +1,8 @@
-// Centralized corporate data for M/s. SUMA INTERNATIONAL, INDIA
+// Centralized corporate data for  SUMA INTERNATIONAL, INDIA
 // Future content updates can be done easily in this single file.
 
 export const COMPANY_INFO = {
-  legalName: "M/s. SUMA INTERNATIONAL, INDIA",
+  legalName: " SUMA INTERNATIONAL, INDIA",
   shortName: "SUMA INTERNATIONAL",
   tagline: "Global Trade • Logistics • Supply Chain",
   motto: "Connecting Businesses. Simplifying Global Trade.",
@@ -13,7 +13,7 @@ export const COMPANY_INFO = {
     "D-214, Piyush Heights, Sector 89, Faridabad - 121002, Haryana, India",
   phone: "+91 9220194216",
   phoneRaw: "+919220194216",
-  email: "sumainternational2026@gmail.comcom",
+  email: "sumainternational2026@gmail.com",
   logoPath: "/logo.png",
 };
 

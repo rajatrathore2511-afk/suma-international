@@ -1,15 +1,15 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin, MessageCircle, ArrowUp } from 'lucide-react';
-import { COMPANY_INFO, SERVICES_DATA } from '../data/companyData';
+import React from "react";
+import { Link } from "react-router-dom";
+import { Phone, Mail, MapPin, MessageCircle, ArrowUp } from "lucide-react";
+import { COMPANY_INFO, SERVICES_DATA } from "../data/companyData";
 
 const Footer = () => {
   const whatsappUrl = `https://wa.me/919220194216?text=${encodeURIComponent(
-    'Hello M/s. Suma International, I would like to inquire about your logistics & international trade services.'
+    "Hello  Suma International, I would like to inquire about your logistics & international trade services.",
   )}`;
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -33,7 +33,9 @@ const Footer = () => {
               {COMPANY_INFO.motto}
             </p>
             <p className="mt-4 text-sm text-slate-300 leading-relaxed">
-              Your trusted partner for Global Supply Chain Management, India Sourcing, Import-Export Logistics, Third-Country Trade, and FEMA-Compliant LC Solutions.
+              Your trusted partner for Global Supply Chain Management, India
+              Sourcing, Import-Export Logistics, Third-Country Trade, and
+              FEMA-Compliant LC Solutions.
             </p>
           </div>
 
@@ -45,7 +47,10 @@ const Footer = () => {
             <ul className="space-y-2.5 text-sm text-slate-300">
               {SERVICES_DATA.map((srv) => (
                 <li key={srv.id}>
-                  <Link to="/services" className="hover:text-[#D99B26] transition-colors">
+                  <Link
+                    to="/services"
+                    className="hover:text-[#D99B26] transition-colors"
+                  >
                     {srv.title}
                   </Link>
                 </li>
@@ -65,13 +70,19 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-[#D99B26] shrink-0" />
-                <a href={`tel:${COMPANY_INFO.phoneRaw}`} className="hover:text-white font-semibold">
+                <a
+                  href={`tel:${COMPANY_INFO.phoneRaw}`}
+                  className="hover:text-white font-semibold"
+                >
                   {COMPANY_INFO.phone}
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-[#D99B26] shrink-0" />
-                <a href={`mailto:${COMPANY_INFO.email}`} className="hover:text-white break-all">
+                <a
+                  href={`mailto:${COMPANY_INFO.email}`}
+                  className="hover:text-white break-all"
+                >
                   {COMPANY_INFO.email}
                 </a>
               </li>
@@ -93,7 +104,8 @@ const Footer = () => {
             </Link>
           </div>
           <p className="font-medium text-slate-300">
-            © {new Date().getFullYear()} {COMPANY_INFO.legalName} — All Rights Reserved
+            © {new Date().getFullYear()} {COMPANY_INFO.legalName} — All Rights
+            Reserved
           </p>
         </div>
       </div>
@@ -108,7 +120,11 @@ const Footer = () => {
               fill="#93c5fd"
               opacity="0.65"
             />
-            <path d="M52 19 L36 7 L45 7 L66 18 Z" fill="#bfdbfe" opacity="0.55" />
+            <path
+              d="M52 19 L36 7 L45 7 L66 18 Z"
+              fill="#bfdbfe"
+              opacity="0.55"
+            />
           </svg>
         </div>
 
@@ -146,12 +162,35 @@ const Footer = () => {
         <div className="animate-truck absolute bottom-5 left-0 z-20 pointer-events-none">
           <svg width="215" height="68" viewBox="0 0 230 72" fill="none">
             {/* Trailer Container */}
-            <rect x="6" y="10" width="146" height="44" rx="3" fill="#0B2545" stroke="#D99B26" strokeWidth="1.8" />
+            <rect
+              x="6"
+              y="10"
+              width="146"
+              height="44"
+              rx="3"
+              fill="#0B2545"
+              stroke="#D99B26"
+              strokeWidth="1.8"
+            />
             {/* Gold Accent Stripe */}
             <rect x="6" y="44" width="146" height="6" fill="#D99B26" />
             {/* Container Vertical Ribs */}
-            <line x1="26" y1="12" x2="26" y2="43" stroke="#1e3a8a" strokeWidth="1.5" />
-            <line x1="132" y1="12" x2="132" y2="43" stroke="#1e3a8a" strokeWidth="1.5" />
+            <line
+              x1="26"
+              y1="12"
+              x2="26"
+              y2="43"
+              stroke="#1e3a8a"
+              strokeWidth="1.5"
+            />
+            <line
+              x1="132"
+              y1="12"
+              x2="132"
+              y2="43"
+              stroke="#1e3a8a"
+              strokeWidth="1.5"
+            />
             {/* Brand Text on Truck */}
             <text
               x="79"
@@ -186,18 +225,53 @@ const Footer = () => {
             {/* Cabin Window */}
             <path d="M174 24 H186 L199 35 H174 Z" fill="#0B2545" />
             {/* Gold Bumper */}
-            <rect x="196" y="46" width="12" height="7" rx="1.5" fill="#D99B26" />
+            <rect
+              x="196"
+              y="46"
+              width="12"
+              height="7"
+              rx="1.5"
+              fill="#D99B26"
+            />
             {/* Chassis */}
             <rect x="12" y="54" width="190" height="4" fill="#1e293b" />
 
             {/* Wheels */}
-            <circle cx="34" cy="60" r="8" fill="#0f172a" stroke="#cbd5e1" strokeWidth="2" />
+            <circle
+              cx="34"
+              cy="60"
+              r="8"
+              fill="#0f172a"
+              stroke="#cbd5e1"
+              strokeWidth="2"
+            />
             <circle cx="34" cy="60" r="3" fill="#D99B26" />
-            <circle cx="56" cy="60" r="8" fill="#0f172a" stroke="#cbd5e1" strokeWidth="2" />
+            <circle
+              cx="56"
+              cy="60"
+              r="8"
+              fill="#0f172a"
+              stroke="#cbd5e1"
+              strokeWidth="2"
+            />
             <circle cx="56" cy="60" r="3" fill="#D99B26" />
-            <circle cx="132" cy="60" r="8" fill="#0f172a" stroke="#cbd5e1" strokeWidth="2" />
+            <circle
+              cx="132"
+              cy="60"
+              r="8"
+              fill="#0f172a"
+              stroke="#cbd5e1"
+              strokeWidth="2"
+            />
             <circle cx="132" cy="60" r="3" fill="#D99B26" />
-            <circle cx="182" cy="60" r="8" fill="#0f172a" stroke="#cbd5e1" strokeWidth="2" />
+            <circle
+              cx="182"
+              cy="60"
+              r="8"
+              fill="#0f172a"
+              stroke="#cbd5e1"
+              strokeWidth="2"
+            />
             <circle cx="182" cy="60" r="3" fill="#D99B26" />
           </svg>
         </div>

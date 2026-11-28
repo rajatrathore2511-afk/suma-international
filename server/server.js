@@ -14,10 +14,10 @@ app.use(express.json());
 // Root Health Check Route
 app.get("/", (req, res) => {
   res.json({
-    company: "M/s. SUMA INTERNATIONAL, INDIA",
+    company: " SUMA INTERNATIONAL, INDIA",
     status: "API Server Running",
     address: "D-214, Piyush Heights, Sector 89, Faridabad - 121002",
-    contact: "sumainternational2026@gmail.comcom",
+    contact: "sumainternational2026@gmail.com",
   });
 });
 

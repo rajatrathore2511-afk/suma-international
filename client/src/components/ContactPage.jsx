@@ -1,18 +1,31 @@
-import React, { useState } from 'react';
-import axios from 'axios';
-import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, AlertCircle, MessageSquare } from 'lucide-react';
-import { COMPANY_INFO } from '../data/companyData';
+import React, { useState } from "react";
+import axios from "axios";
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
+  Send,
+  CheckCircle2,
+  AlertCircle,
+  MessageSquare,
+} from "lucide-react";
+import { COMPANY_INFO } from "../data/companyData";
 
 const ContactPage = () => {
   const [formData, setFormData] = useState({
-    fullName: '',
-    companyName: '',
-    email: '',
-    phone: '',
-    message: '',
+    fullName: "",
+    companyName: "",
+    email: "",
+    phone: "",
+    message: "",
   });
 
-  const [status, setStatus] = useState({ loading: false, success: '', error: '' });
+  const [status, setStatus] = useState({
+    loading: false,
+    success: "",
+    error: "",
+  });
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -20,34 +33,43 @@ const ContactPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setStatus({ loading: true, success: '', error: '' });
+    setStatus({ loading: true, success: "", error: "" });
 
     try {
       const payload = {
         ...formData,
-        serviceCategory: 'General Trade Inquiry',
-        shipmentRoute: 'General Contact Message',
+        serviceCategory: "General Trade Inquiry",
+        shipmentRoute: "General Contact Message",
       };
-      const res = await axios.post('/api/inquiries', payload);
+      const res = await axios.post("/api/inquiries", payload);
       if (res.data.success) {
         setStatus({
           loading: false,
-          success: 'Thank you for reaching out. Our Faridabad corporate desk will connect with you shortly.',
-          error: '',
+          success:
+            "Thank you for reaching out. Our Faridabad corporate desk will connect with you shortly.",
+          error: "",
         });
-        setFormData({ fullName: '', companyName: '', email: '', phone: '', message: '' });
+        setFormData({
+          fullName: "",
+          companyName: "",
+          email: "",
+          phone: "",
+          message: "",
+        });
       }
     } catch (err) {
       setStatus({
         loading: false,
-        success: '',
-        error: err.response?.data?.message || 'Unable to send message right now. Please call or email us.',
+        success: "",
+        error:
+          err.response?.data?.message ||
+          "Unable to send message right now. Please call or email us.",
       });
     }
   };
 
   const whatsappUrl = `https://wa.me/919220194216?text=${encodeURIComponent(
-    'Hello M/s. Suma International, I would like to connect with your team.'
+    "Hello  Suma International, I would like to connect with your team.",
   )}`;
 
   return (
@@ -62,7 +84,9 @@ const ContactPage = () => {
             Contact {COMPANY_INFO.legalName}
           </h1>
           <p className="mt-3 text-slate-600 text-sm sm:text-base">
-            Have a general query, partnership proposal, or compliance question? Reach our Faridabad headquarters directly via phone, email, WhatsApp, or the form below.
+            Have a general query, partnership proposal, or compliance question?
+            Reach our Faridabad headquarters directly via phone, email,
+            WhatsApp, or the form below.
           </p>
         </div>
 
@@ -72,7 +96,9 @@ const ContactPage = () => {
             <div className="w-10 h-10 rounded-lg bg-[#0B2545] text-[#D99B26] flex items-center justify-center mb-4">
               <MapPin className="w-5 h-5" />
             </div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Office Address</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              Office Address
+            </h3>
             <p className="mt-1.5 text-sm font-semibold text-slate-800 leading-relaxed">
               {COMPANY_INFO.address}
             </p>
@@ -82,7 +108,9 @@ const ContactPage = () => {
             <div className="w-10 h-10 rounded-lg bg-[#0B2545] text-[#D99B26] flex items-center justify-center mb-4">
               <Phone className="w-5 h-5" />
             </div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Phone & WhatsApp</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              Phone & WhatsApp
+            </h3>
             <a
               href={`tel:${COMPANY_INFO.phoneRaw}`}
               className="mt-1.5 block text-base font-extrabold text-[#0B2545] hover:text-[#D99B26]"
@@ -104,7 +132,9 @@ const ContactPage = () => {
             <div className="w-10 h-10 rounded-lg bg-[#0B2545] text-[#D99B26] flex items-center justify-center mb-4">
               <Mail className="w-5 h-5" />
             </div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Email Desk</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              Email Desk
+            </h3>
             <a
               href={`mailto:${COMPANY_INFO.email}`}
               className="mt-1.5 block text-sm font-bold text-[#0B2545] hover:text-[#D99B26] break-all"
@@ -117,7 +147,9 @@ const ContactPage = () => {
             <div className="w-10 h-10 rounded-lg bg-[#0B2545] text-[#D99B26] flex items-center justify-center mb-4">
               <Clock className="w-5 h-5" />
             </div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Working Hours</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              Working Hours
+            </h3>
             <p className="mt-1.5 text-sm font-semibold text-slate-800">
               Monday – Saturday
               <span className="block text-xs font-normal text-slate-500 mt-0.5">
@@ -135,7 +167,9 @@ const ContactPage = () => {
               <h3 className="text-sm font-bold uppercase tracking-wider text-[#D99B26]">
                 Location Map — Sector 89, Faridabad
               </h3>
-              <p className="text-xs text-slate-300 mt-0.5">Piyush Heights, Faridabad, Haryana</p>
+              <p className="text-xs text-slate-300 mt-0.5">
+                Piyush Heights, Faridabad, Haryana
+              </p>
             </div>
             <iframe
               title="Suma International Office Location"
@@ -147,9 +181,12 @@ const ContactPage = () => {
 
           {/* General Message Form */}
           <div className="lg:col-span-7 bg-white rounded-2xl p-8 border border-slate-200 shadow-sm">
-            <h2 className="text-2xl font-extrabold text-[#0B2545]">Send Us a Direct Message</h2>
+            <h2 className="text-2xl font-extrabold text-[#0B2545]">
+              Send Us a Direct Message
+            </h2>
             <p className="mt-1 text-sm text-slate-500">
-              For specific freight rates or LC quotes, use our dedicated Request Quote page.
+              For specific freight rates or LC quotes, use our dedicated Request
+              Quote page.
             </p>
 
             {status.success && (
@@ -249,7 +286,7 @@ const ContactPage = () => {
                 className="inline-flex items-center gap-2 bg-[#0B2545] hover:bg-[#133866] text-white font-bold text-sm px-7 py-3 rounded-lg shadow border-b-2 border-[#D99B26] transition-all cursor-pointer"
               >
                 <Send className="w-4 h-4 text-[#D99B26]" />
-                <span>{status.loading ? 'Sending...' : 'Send Message'}</span>
+                <span>{status.loading ? "Sending..." : "Send Message"}</span>
               </button>
             </form>
           </div>

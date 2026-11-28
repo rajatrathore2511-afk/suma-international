@@ -11,6 +11,7 @@ import {
   Building2,
   Eye,
   EyeOff,
+  Trash2,
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
 
@@ -22,6 +23,7 @@ const AdminDashboard = () => {
   const [authenticated, setAuthenticated] = useState(false);
   const [inquiries, setInquiries] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [deletingId, setDeletingId] = useState(null);
   const [error, setError] = useState('');
 
   const fetchInquiries = async (adminPass) => {
@@ -60,6 +62,25 @@ const AdminDashboard = () => {
       );
     } catch (err) {
       alert('Failed to update status');
+    }
+  };
+
+  const handleDeleteInquiry = async (id, name) => {
+    const confirmed = window.confirm(
+      `Are you sure you want to permanently delete the inquiry from "${name}"?`
+    );
+    if (!confirmed) return;
+
+    setDeletingId(id);
+    try {
+      await axios.delete(`${API_BASE}/api/inquiries/${id}`, {
+        headers: { 'x-admin-password': password.trim() },
+      });
+      setInquiries((prev) => prev.filter((item) => item._id !== id));
+    } catch (err) {
+      alert('Failed to delete inquiry');
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -184,9 +205,11 @@ const AdminDashboard = () => {
 
                   <h3 className="text-lg font-extrabold text-slate-900">
                     {lead.fullName}{' '}
-                    <span className="text-sm font-medium text-slate-500">
-                      ({lead.companyName})
-                    </span>
+                    {lead.companyName && (
+                      <span className="text-sm font-medium text-slate-500">
+                        ({lead.companyName})
+                      </span>
+                    )}
                   </h3>
 
                   <div className="flex flex-wrap gap-4 text-xs text-slate-600">
@@ -208,21 +231,33 @@ const AdminDashboard = () => {
                   </p>
                 </div>
 
-                {/* Status Selector */}
-                <div className="lg:w-48 shrink-0">
-                  <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
-                    Lead Status
-                  </label>
-                  <select
-                    value={lead.status}
-                    onChange={(e) => handleStatusChange(lead._id, e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-semibold text-[#0B2545] bg-white"
+                {/* Status Selector & Delete Action */}
+                <div className="lg:w-48 shrink-0 space-y-2.5">
+                  <div>
+                    <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                      Lead Status
+                    </label>
+                    <select
+                      value={lead.status}
+                      onChange={(e) => handleStatusChange(lead._id, e.target.value)}
+                      className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-semibold text-[#0B2545] bg-white"
+                    >
+                      <option value="New">New</option>
+                      <option value="In Progress">In Progress</option>
+                      <option value="Quoted">Quoted</option>
+                      <option value="Closed">Closed</option>
+                    </select>
+                  </div>
+
+                  <button
+                    type="button"
+                    disabled={deletingId === lead._id}
+                    onClick={() => handleDeleteInquiry(lead._id, lead.fullName)}
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold transition-colors cursor-pointer disabled:opacity-50"
                   >
-                    <option value="New">New</option>
-                    <option value="In Progress">In Progress</option>
-                    <option value="Quoted">Quoted</option>
-                    <option value="Closed">Closed</option>
-                  </select>
+                    <Trash2 className="w-3.5 h-3.5" />
+                    <span>{deletingId === lead._id ? 'Deleting...' : 'Delete Lead'}</span>
+                  </button>
                 </div>
               </div>
             ))}
