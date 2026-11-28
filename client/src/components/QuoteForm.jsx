@@ -3,6 +3,8 @@ import axios from 'axios';
 import { MapPin, Phone, Mail, Send, CheckCircle2, AlertCircle, Clock } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
 
+const API_BASE = import.meta.env.VITE_API_URL || '';
+
 const SERVICE_OPTIONS = [
   'India Sourcing & Supplier Negotiation',
   'Import & Export Logistics (Air/Sea/Road)',
@@ -47,7 +49,7 @@ const QuoteForm = ({ prefillData }) => {
     setStatus({ loading: true, success: '', error: '' });
 
     try {
-      const response = await axios.post('/api/inquiries', formData);
+      const response = await axios.post(`${API_BASE}/api/inquiries`, formData);
       if (response.data.success) {
         setStatus({
           loading: false,

@@ -4,6 +4,8 @@ import axios from 'axios';
 import { Lock, RefreshCw, ArrowLeft, CheckCircle2, Mail, Phone, Building2 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
 
+const API_BASE = import.meta.env.VITE_API_URL || '';
+
 const AdminDashboard = () => {
   const [password, setPassword] = useState('');
   const [authenticated, setAuthenticated] = useState(false);
@@ -15,7 +17,7 @@ const AdminDashboard = () => {
     setLoading(true);
     setError('');
     try {
-      const res = await axios.get('/api/inquiries', {
+      const res = await axios.get(`${API_BASE}/api/inquiries`, {
         headers: { 'x-admin-password': adminPass },
       });
       if (res.data.success) {
@@ -38,7 +40,7 @@ const AdminDashboard = () => {
   const handleStatusChange = async (id, newStatus) => {
     try {
       await axios.patch(
-        `/api/inquiries/${id}/status`,
+        `${API_BASE}/api/inquiries/${id}/status`,
         { status: newStatus },
         { headers: { 'x-admin-password': password } }
       );
