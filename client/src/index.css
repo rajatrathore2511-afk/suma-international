@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #0f172a;
+    background-color: #ffffff;
+  }
+}
+
+/* Subtle hexagon watermark background */
+.bg-hex-pattern {
+  background-color: #f8fafc;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l25.98 15v30L30 60 4.02 45V15z' fill='none' stroke='%230B2545' stroke-opacity='0.04' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+
+/* Animated Logistics Truck & Plane Keyframes for Footer */
+@keyframes driveTruck {
+  0% {
+    transform: translateX(-260px);
+  }
+  100% {
+    transform: translateX(calc(100vw + 260px));
+  }
+}
+
+@keyframes flyPlane {
+  0% {
+    transform: translateX(-180px) translateY(4px);
+  }
+  50% {
+    transform: translateX(50vw) translateY(-6px);
+  }
+  100% {
+    transform: translateX(calc(100vw + 220px)) translateY(2px);
+  }
+}
+
+.animate-truck {
+  animation: driveTruck 18s linear infinite;
+}
+
+.animate-plane {
+  animation: flyPlane 26s linear infinite;
+}
+
+/* Vertical text for right-edge Pickup Request tab */
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
